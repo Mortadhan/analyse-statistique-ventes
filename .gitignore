@@ -1,0 +1,11 @@
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+renv/library/
+renv/staging/
+Rplots.pdf
+.DS_Store
+Thumbs.db
+.env
+.env.*
