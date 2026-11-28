@@ -1,66 +1,75 @@
-# Analyse statistique des ventes avec R
+# Sales Statistical Analysis with R
 
-Projet d’analyse exploratoire de données commerciales : préparation des données, statistiques descriptives, visualisations et tests statistiques pour étudier les ventes par région, produit et vendeur.
+An exploratory analysis of **1,000 sales records**, covering data preparation, descriptive statistics, visualizations, and statistical tests to understand sales across regions, products, and sellers.
 
-## Données
+## What the project does
 
-Le fichier `donnees_ventes.csv` contient **1 000 observations** et sept colonnes, séparées par des points-virgules :
+- Detects outliers using boxplots and the interquartile range (IQR).
+- Replaces flagged sales amounts with missing values and imputes the median.
+- Checks missing values and duplicate rows.
+- Calculates revenue as `UnitPrice * Quantity`.
+- Summarizes numeric distributions using mean, median, variance, standard deviation, quartiles, range, skewness, and kurtosis.
+- Visualizes sellers, regions, products, unit prices, quantities, and revenue.
+- Applies Shapiro-Wilk, Spearman correlation, Wilcoxon or Kruskal-Wallis, and chi-squared tests.
+- Produces grouped revenue summaries for business interpretation.
 
-| Colonne | Description |
+## Dataset
+
+`donnees_ventes.csv` contains 1,000 rows and seven columns. Fields are separated by semicolons.
+
+| Column | Meaning |
 | --- | --- |
-| `Vendeur` | Vendeur associé à la vente |
-| `Region` | Région de vente |
-| `Produit` | Produit vendu |
-| `Quantite` | Nombre d’unités vendues |
-| `PrixUnitaire` | Prix d’une unité |
-| `MontantVente` | Montant de la vente enregistré |
-| `DateVente` | Date de la vente |
+| `Seller` | Seller associated with the transaction |
+| `Region` | North, South, East, or West |
+| `Product` | Product_A, Product_B, or Product_C |
+| `Quantity` | Number of units sold |
+| `UnitPrice` | Price per unit |
+| `SalesAmount` | Recorded transaction amount |
+| `SaleDate` | Transaction date |
 
-Le script calcule également `Chiffre_affaires = PrixUnitaire × Quantite`. La provenance et la devise du jeu de données ne sont pas précisées dans les fichiers fournis.
+The script also creates `Revenue = UnitPrice * Quantity`. Imputing `SalesAmount` does not change this separately derived revenue variable. The source files do not specify the dataset's provenance or currency.
 
-## Analyses réalisées
+The dataset headers and category labels have been translated to English. Numeric values, dates, seller names, and row order are unchanged. Original filenames are retained so existing file links remain useful.
 
-- Détection des valeurs aberrantes par boxplots et méthode de l’écart interquartile, puis imputation médiane du montant des ventes.
-- Vérification des valeurs manquantes et des doublons.
-- Statistiques univariées : moyenne, médiane, variance, écart-type, quartiles, étendue, asymétrie et aplatissement.
-- Visualisations : histogrammes, diagrammes en barres, camembert, nuage de points, boxplots et mosaïque.
-- Analyse bivariée : test de Shapiro-Wilk, corrélation de Spearman, comparaison du chiffre d’affaires entre régions avec Wilcoxon ou Kruskal-Wallis, et test du khi-deux entre produit et région.
-- Synthèse des ventes par région et produit.
+## Requirements
 
-Les tests de comparaison utilisent la variable `Chiffre_affaires`, calculée à partir de la quantité et du prix. L’imputation de `MontantVente` ne modifie pas cette variable calculée.
-
-## Installation et exécution
-
-Installer **R** et, pour l’exécution interactive, **RStudio** ou une autre interface R disposant d’un visualiseur de données.
+Install R and an interactive development environment such as RStudio. Install the project packages:
 
 ```r
 install.packages(c("Hmisc", "VIM", "digest", "zoo", "e1071"))
 ```
 
-1. Télécharger ou cloner le dépôt.
-2. Ouvrir `Projet-ventes.R` dans RStudio.
-3. Exécuter le script, ou utiliser :
+Dependency versions are not locked. The script includes package installation commands and requires Internet access for that step.
+
+## Run the analysis
+
+1. Download or clone the repository.
+2. Open `Projet-ventes.R` in RStudio.
+3. Run the script, or execute:
 
 ```r
 source("Projet-ventes.R", encoding = "UTF-8")
 ```
 
-4. Dans la fenêtre de sélection ouverte par `file.choose()`, choisir `donnees_ventes.csv`.
-5. Consulter les résultats dans la console, le visualiseur et le panneau des graphiques.
+4. When the file picker opens, select the English version of `donnees_ventes.csv` included in this repository.
+5. Read the console results and inspect the data viewer and plots.
 
-Le script contient des appels à `install.packages()` et requiert donc une connexion Internet lors de cette étape. Il utilise aussi `file.choose()` et `View()` : son exécution est prévue dans une session interactive.
+The script uses `file.choose()` and `View()`, so it is intended for an interactive session.
 
-## Fichiers
+## Repository files
 
-| Fichier | Contenu |
+| File | Contents |
 | --- | --- |
-| `Projet-ventes.R` | Script R de préparation et d’analyse |
-| `donnees_ventes.csv` | Jeu de données |
-| `Analyse_Statistiques_Rapport.pdf` | Rapport d’analyse fourni |
-| `projet-analyse-statistiques-ventes.pdf` | Document de présentation du projet fourni |
+| `Projet-ventes.R` | R analysis with English comments, variable names, console labels, and chart titles |
+| `donnees_ventes.csv` | Dataset with English headers and category labels |
+| `Analyse_Statistiques_Rapport.pdf` | Reformatted English edition of the supplied analysis report |
+| `projet-analyse-statistiques-ventes.pdf` | English edition of the supplied project brief |
+| `.gitignore` | Local R session files and generated-file exclusions |
 
-## Notes de reproductibilité
+## Interpretation and reproducibility
 
-Les versions des dépendances ne sont pas verrouillées. Les interprétations commentées dans le script et le rapport sont celles du projet fourni ; elles n’ont pas été validées par une nouvelle exécution lors de la préparation du dépôt.
+The report is an English adaptation of the supplied document. It preserves source authorship and reported numerical tables; these figures have not been validated by rerunning R and may differ from the included dataset. Original screenshots are replaced by English explanations and reproducible code references.
 
-Deux corrections de préparation sont intégrées : installation du package `e1071` utilisé par le script et correction du nom de variable de l’histogramme du chiffre d’affaires (`Chiffre_affaires`).
+Use current script outputs for conclusions. Revenue is not profit, a non-significant test does not prove equality or independence, and the association between quantity and calculated revenue does not establish causality. Multivariate analysis and forecasting are possible extensions, not implemented features.
+
+Preparation corrections include installing `e1071` and fixing the revenue histogram's variable name. The English conversion keeps the analysis methods and the underlying numeric dataset unchanged.
