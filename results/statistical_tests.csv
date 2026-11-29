@@ -1,0 +1,6 @@
+"test","statistic","df","p_value"
+"Shapiro-Wilk: Quantity",0.954157949760024,NA,3.9974461180289e-17
+"Pearson: Quantity vs Revenue",0.697590564887403,998,1.1532541256616e-146
+"Spearman: Quantity vs Revenue",0.721901587186886,NA,9.2597936492027e-162
+"Kruskal-Wallis: Revenue by Region",3.4810098386314,3,0.323233446008487
+"Chi-squared: Product vs Region",6.45776584285765,6,0.373908492299694

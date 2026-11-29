@@ -1,0 +1,13 @@
+SALES STATISTICAL ANALYSIS - VERIFIED RUN
+R version 4.5.0 (2025-04-11)
+Dataset MD5: 059dee2d9e35640cc9d00e4b77d51da6
+Records: 1000 | Dates: 2023-01-01 to 2025-09-26
+Total revenue: 1333163.76 (currency unspecified)
+Highest mean transaction revenue: North (1397.12)
+Highest product revenue: Product_B (462300.24)
+Highest product unit volume: Product_B (8989)
+Pearson r: 0.69759056; Spearman rho: 0.72190159
+Kruskal-Wallis p: 0.32323345; product-region chi-squared p: 0.37390849
+Revenue is not profit. Correlation does not establish causality.
+Non-significant tests do not prove equality or independence.
+SalesAmount outliers are imputed only in CleanedSalesAmount; Revenue uses original quantity and price.

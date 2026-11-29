@@ -1,75 +1,80 @@
 # Sales Statistical Analysis with R
 
-An exploratory analysis of **1,000 sales records**, covering data preparation, descriptive statistics, visualizations, and statistical tests to understand sales across regions, products, and sellers.
+A reproducible analysis of **1,000 sales transactions**, with data quality checks, three charts, statistical tests, and a report generated from the executed results.
 
-## What the project does
+![Mean transaction revenue by region](results/figures/revenue_by_region.png)
 
-- Detects outliers using boxplots and the interquartile range (IQR).
-- Replaces flagged sales amounts with missing values and imputes the median.
-- Checks missing values and duplicate rows.
-- Calculates revenue as `UnitPrice * Quantity`.
-- Summarizes numeric distributions using mean, median, variance, standard deviation, quartiles, range, skewness, and kurtosis.
-- Visualizes sellers, regions, products, unit prices, quantities, and revenue.
-- Applies Shapiro-Wilk, Spearman correlation, Wilcoxon or Kruskal-Wallis, and chi-squared tests.
-- Produces grouped revenue summaries for business interpretation.
+## Verified findings
 
-## Dataset
-
-`donnees_ventes.csv` contains 1,000 rows and seven columns. Fields are separated by semicolons.
-
-| Column | Meaning |
+| Question | Result from the included CSV |
 | --- | --- |
-| `Seller` | Seller associated with the transaction |
-| `Region` | North, South, East, or West |
-| `Product` | Product_A, Product_B, or Product_C |
-| `Quantity` | Number of units sold |
-| `UnitPrice` | Price per unit |
-| `SalesAmount` | Recorded transaction amount |
-| `SaleDate` | Transaction date |
+| Total calculated revenue | **1,333,163.76**; currency unspecified |
+| Highest mean transaction revenue by region | **North: 1,397.12** |
+| Highest product revenue | **Product B: 462,300.24** |
+| Most units sold | **Product B: 8,989 units** |
+| Highest mean transaction revenue by product | **Product C: 1,410.61** |
+| Quantity-revenue association | Pearson **r = 0.6976**; Spearman **rho = 0.7219** |
+| Regional comparison | Kruskal-Wallis **p = 0.3232** |
+| Product-region association | Chi-squared **p = 0.3739** |
 
-The script also creates `Revenue = UnitPrice * Quantity`. Imputing `SalesAmount` does not change this separately derived revenue variable. The source files do not specify the dataset's provenance or currency.
+Neither group comparison rejects at 0.05. This does not prove that regions are equal or that product and region are independent. Revenue is not profit, and correlation is not causality.
 
-The dataset headers and category labels have been translated to English. Numeric values, dates, seller names, and row order are unchanged. Original filenames are retained so existing file links remain useful.
+## Run it
 
-## Requirements
+Install R, then run from the repository root:
 
-Install R and an interactive development environment such as RStudio. Install the project packages:
-
-```r
-install.packages(c("Hmisc", "VIM", "digest", "zoo", "e1071"))
+```bash
+git clone https://github.com/Mortadhan/analyse-statistique-ventes.git
+cd analyse-statistique-ventes
+Rscript Projet-ventes.R
 ```
 
-Dependency versions are not locked. The script includes package installation commands and requires Internet access for that step.
+**No RStudio, file picker, Internet connection, or third-party R packages are needed to run the analysis.** The script writes tables, charts, a cleaned-data copy, and a summary under `results/`. It never overwrites the input CSV.
 
-## Run the analysis
+Optional arguments:
 
-1. Download or clone the repository.
-2. Open `Projet-ventes.R` in RStudio.
-3. Run the script, or execute:
-
-```r
-source("Projet-ventes.R", encoding = "UTF-8")
+```bash
+Rscript Projet-ventes.R donnees_ventes.csv results
 ```
 
-4. When the file picker opens, select the English version of `donnees_ventes.csv` included in this repository.
-5. Read the console results and inspect the data viewer and plots.
+The tracked results were produced with R 4.5.0. The exact runtime and input checksum are recorded in [results/summary.txt](results/summary.txt). Grouped totals and correlation coefficients were independently cross-checked using Python.
 
-The script uses `file.choose()` and `View()`, so it is intended for an interactive session.
+## Explore the results
 
-## Repository files
+![Total revenue by product](results/figures/revenue_by_product.png)
 
-| File | Contents |
-| --- | --- |
-| `Projet-ventes.R` | R analysis with English comments, variable names, console labels, and chart titles |
-| `donnees_ventes.csv` | Dataset with English headers and category labels |
-| `Analyse_Statistiques_Rapport.pdf` | Reformatted English edition of the supplied analysis report |
-| `projet-analyse-statistiques-ventes.pdf` | English edition of the supplied project brief |
-| `.gitignore` | Local R session files and generated-file exclusions |
+![Quantity and calculated revenue](results/figures/quantity_vs_revenue.png)
 
-## Interpretation and reproducibility
+- [Verified report](Analyse_Statistiques_Rapport.pdf)
+- [Saved statistical tests](results/statistical_tests.csv)
+- [Descriptive statistics](results/descriptive_statistics.csv)
+- [Data quality checks](results/data_quality.csv)
+- [Validation and corrections](VALIDATION.md)
+- [Original project brief, in English](projet-analyse-statistiques-ventes.pdf)
 
-The report is an English adaptation of the supplied document. It preserves source authorship and reported numerical tables; these figures have not been validated by rerunning R and may differ from the included dataset. Original screenshots are replaced by English explanations and reproducible code references.
+## Dataset and method
 
-Use current script outputs for conclusions. Revenue is not profit, a non-significant test does not prove equality or independence, and the association between quantity and calculated revenue does not establish causality. Multivariate analysis and forecasting are possible extensions, not implemented features.
+The semicolon-separated dataset contains `Seller`, `Region`, `Product`, `Quantity`, `UnitPrice`, `SalesAmount`, and `SaleDate`. Dates span **2023-01-01 to 2025-09-26**. Its provenance and currency are unspecified.
 
-Preparation corrections include installing `e1071` and fixing the revenue histogram's variable name. The English conversion keeps the analysis methods and the underlying numeric dataset unchanged.
+The workflow checks missing values, duplicate records, and 1.5 x IQR outliers. Six sales-amount outliers are median-imputed into `CleanedSalesAmount`, retaining the recorded `SalesAmount`. Revenue is independently derived as `Quantity * UnitPrice`, so that imputation does not alter the revenue analysis.
+
+Statistical methods: descriptive measures, Shapiro-Wilk normality testing, Pearson and Spearman correlation, Kruskal-Wallis regional comparison, and chi-squared product-region association. Spearman uses the asymptotic test because quantities contain ties.
+
+## Rebuild the PDF
+
+The statistical analysis itself uses only R. PDF rebuilding is an optional Python step:
+
+```bash
+python -m pip install reportlab
+python build_report.py
+```
+
+## Attribution and scope
+
+Original project materials credit **Rami Chatti**. That credit is retained; this repository presentation and validation do not reassign authorship. Historical report figures have been replaced with results calculated from the tracked CSV. Individual contributor roles should be added only when confirmed.
+
+The project is exploratory. Forecasting, causal inference, cost-based profitability analysis, and multivariate modeling are possible extensions, not implemented features.
+
+## My contribution
+
+Data preparation, statistical analysis, visualization, interpretation, and reporting. This describes my end-to-end role; source, dataset, and collaborator credits remain in the project materials.
